@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemyFollower : ManhMonoBehaviour
@@ -10,6 +11,8 @@ public class EnemyFollower : ManhMonoBehaviour
     [SerializeField] private GameObject _target;
     public GameObject Target => _target;
 
+    [SerializeField] private float _speed = 1.5f;
+
     protected override void LoadComponents()
     {
         this._enemyCtrl = transform.parent.GetComponent<EnemyCtrl>();
@@ -19,6 +22,7 @@ public class EnemyFollower : ManhMonoBehaviour
     {
         this.FollowTarget();
     }
+  
 
     public void SetTarget(GameObject target)
     {
@@ -27,10 +31,13 @@ public class EnemyFollower : ManhMonoBehaviour
 
     public virtual void FollowTarget()
     {
-        transform.position = Vector2.MoveTowards(
-            this._enemyCtrl.EnemySpawner.transform.position,
+        if (this._target == null) return;
+
+        transform.root.position = Vector2.MoveTowards(
+            transform.root.position,
             this._target.transform.position,
-            Time.fixedDeltaTime
+            this._speed * Time.fixedDeltaTime
             );
+
     }
 }
