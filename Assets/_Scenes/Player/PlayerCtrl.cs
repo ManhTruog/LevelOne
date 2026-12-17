@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody2D))]
+
 public class PlayerCtrl : ManhMonoBehaviour
 {
     [SerializeField] private PlayerSpawner _playerSpawner;
@@ -11,6 +11,9 @@ public class PlayerCtrl : ManhMonoBehaviour
     [SerializeField] private PlayerMovement _playerMovement;
     public PlayerMovement PlayerMovement => _playerMovement;
 
+    [SerializeField] private GameObject _playerPrefab;
+    public GameObject PlayerPrefab => _playerPrefab;
+
     [SerializeField] private Rigidbody2D _rb;
     public Rigidbody2D Rb => _rb;
 
@@ -18,6 +21,6 @@ public class PlayerCtrl : ManhMonoBehaviour
     {
         this._playerSpawner = GetComponentInChildren<PlayerSpawner>();
         this._playerMovement = GetComponentInChildren<PlayerMovement>();
-        this._rb = GetComponent<Rigidbody2D>();
+        this._rb = transform.parent.GetComponent<Rigidbody2D>();
     }
 }
