@@ -1,28 +1,20 @@
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
-public class EnemyFollower : ManhMonoBehaviour
+public class TargetFollower : ManhMonoBehaviour
 {
-    [SerializeField] private EnemyCtrl _enemyCtrl;
-    public EnemyCtrl EnemyCtrl => _enemyCtrl;
-
+    [Header("Target Follower")]
     [SerializeField] private GameObject _target;
     public GameObject Target => _target;
 
-    [SerializeField] private float _speed = 1.5f;
-
-    protected override void LoadComponents()
-    {
-        this._enemyCtrl = transform.parent.GetComponent<EnemyCtrl>();
-    }
+    [SerializeField] private float _speed = 2f;
+    public float Speed => _speed;
 
     protected override void FixedUpdate()
     {
         this.FollowTarget();
     }
-  
 
     public void SetTarget(GameObject target)
     {
