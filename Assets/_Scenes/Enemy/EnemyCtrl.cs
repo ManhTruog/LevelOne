@@ -17,13 +17,15 @@ public class EnemyCtrl : ManhMonoBehaviour
     [SerializeField] private EnemyFollower _enemyFollow;
     public EnemyFollower EnemyFollow => _enemyFollow;
 
+    [SerializeField] private EnemyReceiveDamage _enemyReceiveDamage;
+    public EnemyReceiveDamage EnemyReceiveDamage => _enemyReceiveDamage;
+
     [SerializeField] private GameObject _enemyPrefab;
     public GameObject EnemyPrefab => _enemyPrefab;
 
     [SerializeField] private Rigidbody2D _rb;
     public Rigidbody2D Rb => _rb;
-    [SerializeField] private CircleCollider2D _circle;
-    public CircleCollider2D Circle => _circle;
+   
 
     protected override void LoadComponents()
     {
@@ -32,13 +34,8 @@ public class EnemyCtrl : ManhMonoBehaviour
         this._enemyFollow = GetComponentInChildren<EnemyFollower>();
         this._enemyPrefab = GameObject.FindWithTag("Enemy");
         this._rb = transform.parent.GetComponent<Rigidbody2D>();
-        this.LoadCollider();
+        this._enemyReceiveDamage = GetComponentInChildren<EnemyReceiveDamage>();
     }
 
-    protected void LoadCollider()
-    {
-        this._circle = transform.parent.GetComponent<CircleCollider2D>();
-        this._circle.isTrigger = true;
-        this._circle.radius = 1;
-    }
+   
 }

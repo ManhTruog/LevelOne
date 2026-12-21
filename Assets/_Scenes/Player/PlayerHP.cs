@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerHealth : ManhMonoBehaviour
+public class PlayerHP : ManhMonoBehaviour
 {
     [SerializeField] private PlayerCtrl _playerCtrl;
     public PlayerCtrl PlayerCtrl => _playerCtrl;
