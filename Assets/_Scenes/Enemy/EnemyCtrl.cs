@@ -17,8 +17,8 @@ public class EnemyCtrl : ManhMonoBehaviour
     [SerializeField] private EnemyFollower _enemyFollow;
     public EnemyFollower EnemyFollow => _enemyFollow;
 
-    [SerializeField] private EnemyReceiveDamage _enemyReceiveDamage;
-    public EnemyReceiveDamage EnemyReceiveDamage => _enemyReceiveDamage;
+    [SerializeField] private EnemyDamageReceiver _enemyReceiveDamage;
+    public EnemyDamageReceiver EnemyReceiveDamage => _enemyReceiveDamage;
 
     [SerializeField] private GameObject _enemyPrefab;
     public GameObject EnemyPrefab => _enemyPrefab;
@@ -34,7 +34,7 @@ public class EnemyCtrl : ManhMonoBehaviour
         this._enemyFollow = GetComponentInChildren<EnemyFollower>();
         this._enemyPrefab = GameObject.FindWithTag("Enemy");
         this._rb = transform.parent.GetComponent<Rigidbody2D>();
-        this._enemyReceiveDamage = GetComponentInChildren<EnemyReceiveDamage>();
+        this._enemyReceiveDamage = GetComponentInChildren<EnemyDamageReceiver>();
     }
 
    

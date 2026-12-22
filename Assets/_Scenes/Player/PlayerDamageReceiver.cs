@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(CircleCollider2D))]
-public class PlayerReceiveDamage : ManhMonoBehaviour
+public class PlayerDamageReceiver : ManhMonoBehaviour
 {
     [SerializeField] private PlayerCtrl _playerCtrl;
     public PlayerCtrl PlayerCtrl => _playerCtrl;
 
-    [SerializeField] private CircleCollider2D _circle;
-    public CircleCollider2D Circle => _circle;
+    [SerializeField] private CircleCollider2D _cc2D;
+    public CircleCollider2D Circle => _cc2D;
 
     protected override void LoadComponents()
     {
@@ -19,9 +19,9 @@ public class PlayerReceiveDamage : ManhMonoBehaviour
 
     protected void LoadCollider()
     {
-        this._circle = GetComponent<CircleCollider2D>();
-        this._circle.isTrigger = true;
-        this._circle.radius = 1;
+        this._cc2D = GetComponent<CircleCollider2D>();
+        this._cc2D.isTrigger = true;
+        this._cc2D.radius = 1;
     }
 
     private void OnTriggerEnter2D(Collider2D collider)

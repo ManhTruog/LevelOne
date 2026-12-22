@@ -10,7 +10,7 @@ public class PlayerHP : ManhMonoBehaviour
     [SerializeField] private int _hp = 5;
     public int HP => _hp;
 
-    [SerializeField] private bool _isDead = false;
+    [SerializeField] private bool _isDead;
     public bool IsDead => _isDead;
     protected override void LoadComponents()
     {
@@ -19,9 +19,11 @@ public class PlayerHP : ManhMonoBehaviour
 
     public virtual void ReceiveDamage(int damage)
     {
+        if (this._isDead) return;
+
         this._hp -= damage;
         Debug.Log($"Collision detection - curent HP: {this._hp}");
-        if (this._hp == 0) this.Dead();
+        if (this._hp <= 0) this.Dead();
     }
 
     public bool Dead()
