@@ -26,12 +26,12 @@ public class PlayerDamageReceiver : ManhMonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collider)
     {
-        if (!collider.CompareTag("Enemy")) return;
+        if (!collider.transform.root.CompareTag("Enemy")) return;
         
         PlayerHP playerHP = this._playerCtrl.GetComponentInChildren<PlayerHP>();
         if (playerHP == null)
         {
-            Debug.Log($"Cant define playerHP");
+            Debug.Log($"Cant define playerHP",transform);
         }
         playerHP.ReceiveDamage(1);
     }
