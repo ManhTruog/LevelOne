@@ -25,6 +25,6 @@ public class PlayerSpawner : ManhMonoBehaviour
         this._randomPos.x = Random.Range(-6f, 6f);
         this._randomPos.y = Random.Range(-6f, 6f);
 
-        PlayerCtrl.Rb.position = this._randomPos;
+        PlayerCtrl.Rb2d.position = this._randomPos;
     }
 }

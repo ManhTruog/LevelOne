@@ -162,6 +162,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 359479961}
+  - component: {fileID: 359479962}
   m_Layer: 0
   m_Name: BulletMovement
   m_TagString: Untagged
@@ -184,6 +185,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 591716152}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &359479962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 359479960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e62d0f00b6ee38544bc0a3d014db896c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _bulletCtrl: {fileID: 591716153}
+  _velocity: {x: 0, y: 0}
+  _speed: 10
 --- !u!1 &382779268
 GameObject:
   m_ObjectHideFlags: 0
@@ -260,6 +276,8 @@ MonoBehaviour:
   _playerCtrl: {fileID: 722129257}
   _velocity: {x: 0, y: 0}
   _speed: 3
+  _direction: {x: 0, y: 0}
+  _lastDirection: {x: 0, y: 0}
 --- !u!4 &410047924
 Transform:
   m_ObjectHideFlags: 0
@@ -532,7 +550,7 @@ MonoBehaviour:
   _enemyFollow: {fileID: 1026637488}
   _enemyReceiveDamage: {fileID: 441071508}
   _enemyPrefab: {fileID: 1724809766}
-  _rb: {fileID: 1724809768}
+  _rb2d: {fileID: 1724809768}
 --- !u!4 &565028971
 Transform:
   m_ObjectHideFlags: 0
@@ -582,7 +600,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 359479961}
-  - {fileID: 982991956}
   m_Father: {fileID: 1852067485}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &591716153
@@ -600,7 +617,9 @@ MonoBehaviour:
   _bulletPrefab: {fileID: 1852067483}
   _bulletSpawner: {fileID: 1865234751}
   _bulletPool: {fileID: 1863867731}
-  _playerCtrl: {fileID: 0}
+  _playerCtrl: {fileID: 722129257}
+  _bullet: {fileID: 1852067486}
+  _rb2d: {fileID: 1852067484}
 --- !u!1 &634981556
 GameObject:
   m_ObjectHideFlags: 0
@@ -759,7 +778,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _playerPrefab: {fileID: 1457535400}
-  _rb: {fileID: 1457535401}
+  _rb2d: {fileID: 1457535401}
   _playerReceiveDamage: {fileID: 701033762}
   _playerSpawner: {fileID: 634981557}
   _playerMovement: {fileID: 410047923}
@@ -783,37 +802,6 @@ Transform:
   - {fileID: 410047924}
   - {fileID: 382779269}
   m_Father: {fileID: 1457535402}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &982991955
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 982991956}
-  m_Layer: 0
-  m_Name: BulletSpeed
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &982991956
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 982991955}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 591716152}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1026637486
 GameObject:
@@ -1333,9 +1321,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33153059701509e4f9a85f5965b5101a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Speed: 0
-  Damage: 0
-  _isHit: 0
+  _speed: 0
+  _damage: 0
+  _isShoot: 0
 --- !u!1 &1863867730
 GameObject:
   m_ObjectHideFlags: 0

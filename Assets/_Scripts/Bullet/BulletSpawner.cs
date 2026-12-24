@@ -17,15 +17,20 @@ public class BulletSpawner : ManhMonoBehaviour
         this.Shoot();
     }
 
-    protected void Shoot()
+    public void Shoot()
     {
         if (!Input.GetKeyDown(KeyCode.Space)) return;
 
         Bullet bullet = this.Spawner();
-        Debug.Log($"shooting - transform: {bullet.transform.position}");
+        bullet.IsShooting();
+
+        PlayerMovement playerMovement = this._bulletCtrl.PlayerCtrl.PlayerMovement;
+
+        BulletMovement move = bullet.GetComponentInChildren<BulletMovement>();
+        move.BulletActive(playerMovement.LastDirection);
     }
 
-    protected Bullet Spawner()
+    public Bullet Spawner()
     {
         Bullet bullet = this._bulletCtrl.BulletPool.GetBullet();
         bullet.transform.position = this._bulletCtrl.PlayerCtrl.PlayerPrefab.transform.position;

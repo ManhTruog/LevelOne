@@ -26,7 +26,7 @@ public class BulletPool : ManhMonoBehaviour
 
     protected virtual void CreatePool()
     {
-        for (int i = 0; i < 10; i++)
+        for (int i = 0; i < this._poolSize; i++)
         {
             GameObject clone = Instantiate(this._bulletCtrl.BulletPrefab);
             clone.SetActive(false);
@@ -35,7 +35,7 @@ public class BulletPool : ManhMonoBehaviour
             Bullet bullet = clone.GetComponent<Bullet>();
             if (bullet == null)
             {
-                Debug.Log("Khong lay dc bullet", transform);
+                Debug.Log("Cant define bullet", transform);
                 return;
             }
             

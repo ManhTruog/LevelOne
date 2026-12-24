@@ -9,8 +9,9 @@ public class PlayerCtrl : ManhMonoBehaviour
     [SerializeField] private GameObject _playerPrefab;
     public GameObject PlayerPrefab => _playerPrefab;
 
-    [SerializeField] private Rigidbody2D _rb;
-    public Rigidbody2D Rb => _rb;
+    [SerializeField] private Rigidbody2D _rb2d;
+    public Rigidbody2D Rb2d => _rb2d;
+
     [SerializeField] private PlayerDamageReceiver _playerReceiveDamage;
     public PlayerDamageReceiver PlayerReceiveDamage => _playerReceiveDamage;
 
@@ -29,8 +30,9 @@ public class PlayerCtrl : ManhMonoBehaviour
         this._playerSpawner = GetComponentInChildren<PlayerSpawner>();
         this._playerMovement = GetComponentInChildren<PlayerMovement>();
         this._playerHealth = GetComponentInChildren<PlayerHP>();
-        this._rb = transform.parent.GetComponent<Rigidbody2D>();
         this._playerReceiveDamage = GetComponentInChildren<PlayerDamageReceiver>();
+        this._rb2d = transform.parent.GetComponent<Rigidbody2D>();
+        this._rb2d.gravityScale = 0;
     }
 
 
