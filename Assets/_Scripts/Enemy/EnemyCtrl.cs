@@ -17,14 +17,14 @@ public class EnemyCtrl : ManhMonoBehaviour
     [SerializeField] private EnemyFollower _enemyFollow;
     public EnemyFollower EnemyFollow => _enemyFollow;
 
-    [SerializeField] private EnemyReceiveDamage _enemyReceiveDamage;
-    public EnemyReceiveDamage EnemyReceiveDamage => _enemyReceiveDamage;
+    [SerializeField] private EnemyDamageReceiver _enemyReceiveDamage;
+    public EnemyDamageReceiver EnemyReceiveDamage => _enemyReceiveDamage;
 
     [SerializeField] private GameObject _enemyPrefab;
     public GameObject EnemyPrefab => _enemyPrefab;
 
-    [SerializeField] private Rigidbody2D _rb;
-    public Rigidbody2D Rb => _rb;
+    [SerializeField] private Rigidbody2D _rb2d;
+    public Rigidbody2D Rb2d => _rb2d;
    
 
     protected override void LoadComponents()
@@ -33,9 +33,10 @@ public class EnemyCtrl : ManhMonoBehaviour
         this._enemySpawner = GameObject.FindAnyObjectByType<EnemySpawner>();
         this._enemyFollow = GetComponentInChildren<EnemyFollower>();
         this._enemyPrefab = GameObject.FindWithTag("Enemy");
-        this._rb = transform.parent.GetComponent<Rigidbody2D>();
-        this._enemyReceiveDamage = GetComponentInChildren<EnemyReceiveDamage>();
+        this._enemyReceiveDamage = GetComponentInChildren<EnemyDamageReceiver>();
+        this._rb2d = transform.parent.GetComponent<Rigidbody2D>();
+        this._rb2d.gravityScale = 0;
     }
 
-   
+
 }
