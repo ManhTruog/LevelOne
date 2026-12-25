@@ -17,7 +17,7 @@ public class BulletMovement : ManhMonoBehaviour
         this._bulletCtrl = transform.parent.GetComponent<BulletCtrl>();
     }
 
-    public void BulletActive(Vector2 direction)
+    public void BulletMove(Vector2 direction)
     {
         this._velocity = direction * this._speed;
         this._bulletCtrl.Rb2d.velocity = this._velocity;

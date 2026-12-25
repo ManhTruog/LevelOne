@@ -631,7 +631,7 @@ GameObject:
   - component: {fileID: 634981558}
   - component: {fileID: 634981557}
   m_Layer: 0
-  m_Name: PlayerSpawner
+  m_Name: PlayerRandomSpawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -651,6 +651,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _playerCtrl: {fileID: 722129257}
   _randomPos: {x: 0, y: 0}
+  _isSpawn: 0
 --- !u!4 &634981558
 Transform:
   m_ObjectHideFlags: 0
@@ -780,7 +781,7 @@ MonoBehaviour:
   _playerPrefab: {fileID: 1457535400}
   _rb2d: {fileID: 1457535401}
   _playerReceiveDamage: {fileID: 701033762}
-  _playerSpawner: {fileID: 634981557}
+  _playerRandomSpawner: {fileID: 634981557}
   _playerMovement: {fileID: 410047923}
   _playerHealth: {fileID: 1428964395}
 --- !u!4 &722129258

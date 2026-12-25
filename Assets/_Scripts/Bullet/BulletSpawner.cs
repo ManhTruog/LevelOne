@@ -21,20 +21,21 @@ public class BulletSpawner : ManhMonoBehaviour
     {
         if (!Input.GetKeyDown(KeyCode.Space)) return;
 
-        Bullet bullet = this.Spawner();
+        PlayerCtrl playerCtrl = this._bulletCtrl.PlayerCtrl;
+        Vector2 position = playerCtrl.PlayerPrefab.transform.position;
+        PlayerMovement playerMovement = playerCtrl.PlayerMovement;
+
+
+        Bullet bullet = this.Spawner(position);
         bullet.IsShooting();
-
-        PlayerMovement playerMovement = this._bulletCtrl.PlayerCtrl.PlayerMovement;
-
-        BulletMovement move = bullet.GetComponentInChildren<BulletMovement>();
-        move.BulletActive(playerMovement.LastDirection);
+        BulletMovement bulletMovement = bullet.GetComponentInChildren<BulletMovement>();
+        bulletMovement.BulletMove(playerMovement.LastDirection);
     }
 
-    public Bullet Spawner()
+    public Bullet Spawner(Vector2 position)
     {
         Bullet bullet = this._bulletCtrl.BulletPool.GetBullet();
-        bullet.transform.position = this._bulletCtrl.PlayerCtrl.PlayerPrefab.transform.position;
-        bullet.transform.rotation = this._bulletCtrl.PlayerCtrl.PlayerPrefab.transform.rotation;
+        bullet.transform.position = position;
         return bullet;
     }
 }

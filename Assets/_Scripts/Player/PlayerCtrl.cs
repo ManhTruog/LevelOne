@@ -15,8 +15,8 @@ public class PlayerCtrl : ManhMonoBehaviour
     [SerializeField] private PlayerDamageReceiver _playerReceiveDamage;
     public PlayerDamageReceiver PlayerReceiveDamage => _playerReceiveDamage;
 
-    [SerializeField] private PlayerSpawner _playerSpawner;
-    public PlayerSpawner PlayerSpawner => _playerSpawner;
+    [SerializeField] private PlayerRandomSpawner _playerRandomSpawner;
+    public PlayerRandomSpawner PlayerRandomSpawner => _playerRandomSpawner;
 
     [SerializeField] private PlayerMovement _playerMovement;
     public PlayerMovement PlayerMovement => _playerMovement;
@@ -27,7 +27,7 @@ public class PlayerCtrl : ManhMonoBehaviour
     protected override void LoadComponents()
     {
         this._playerPrefab = GameObject.FindWithTag("Player");
-        this._playerSpawner = GetComponentInChildren<PlayerSpawner>();
+        this._playerRandomSpawner = GetComponentInChildren<PlayerRandomSpawner>();
         this._playerMovement = GetComponentInChildren<PlayerMovement>();
         this._playerHealth = GetComponentInChildren<PlayerHP>();
         this._playerReceiveDamage = GetComponentInChildren<PlayerDamageReceiver>();

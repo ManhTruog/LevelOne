@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerMovement : ManhMonoBehaviour
@@ -23,9 +24,31 @@ public class PlayerMovement : ManhMonoBehaviour
         this._playerCtrl = transform.parent.GetComponent<PlayerCtrl>();
     }
 
+    protected override void Start()
+    {
+        this.FirstDirection();
+    }
+
     protected override void Update()
     {
         this.Move();
+    }
+
+    //protected void FirstDirection()
+    //{
+    //    PlayerRandomSpawner playerRandomSpawner = this._playerCtrl.PlayerRandomSpawner;
+    //   
+
+    //    if (playerRandomSpawner.IsSpawn)
+    //    {
+    //        this._lastDirection = Vector2.right.normalized;
+    //        Debug.Log($"FirstSpawn active: IsSpawn = {playerRandomSpawner.IsSpawn}, _lastDirection = {this._lastDirection}");
+    //    } 
+    //}
+
+    protected void FirstDirection()
+    { 
+        this._lastDirection = Vector2.right.normalized;
     }
 
     protected virtual Vector2 GetDirection()

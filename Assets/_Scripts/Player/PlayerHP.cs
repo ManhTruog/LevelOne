@@ -29,7 +29,7 @@ public class PlayerHP : ManhMonoBehaviour
     public bool Dead()
     {
         Debug.Log("Player die !");
-        return _isDead == true;
+        return _isDead = true;
     }
 
 
